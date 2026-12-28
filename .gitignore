@@ -3,6 +3,8 @@
 /*
 !/.gitignore
 !/sitio/
+!/api/
+!/vercel.json
 !/diseno/
 /diseno/*
 !/diseno/generador/
