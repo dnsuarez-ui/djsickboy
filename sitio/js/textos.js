@@ -1,7 +1,7 @@
 const TX={
  "en": {
   "titulo": "SickBoy | DJ, Mar del Plata, Argentina",
-  "desc": "Twenty years of SickBoy, DJ from Mar del Plata, Argentina: photos, history and music.",
+  "desc": "SickBoy, DJ from Mar del Plata, Argentina. Four-time Red Bull Thre3Style Argentina finalist. Photos, story, DJ sets and booking.",
   "saltar": "Skip to content",
   "media": "Media",
   "bio": "Bio",
@@ -57,7 +57,7 @@ const TX={
  },
  "es": {
   "titulo": "SickBoy | DJ, Mar del Plata, Argentina",
-  "desc": "Veinte años de SickBoy, DJ de Mar del Plata, Argentina: fotos, historia y música.",
+  "desc": "SickBoy, DJ de Mar del Plata, Argentina. Cuatro veces finalista de Red Bull Thre3Style Argentina. Fotos, historia, sets y contrataciones.",
   "saltar": "Ir al contenido",
   "media": "Media",
   "bio": "Bio",
@@ -113,7 +113,7 @@ const TX={
  },
  "pt": {
   "titulo": "SickBoy | DJ, Mar del Plata, Argentina",
-  "desc": "Vinte anos de SickBoy, DJ de Mar del Plata, Argentina: fotos, história e música.",
+  "desc": "SickBoy, DJ de Mar del Plata, Argentina. Quatro vezes finalista do Red Bull Thre3Style Argentina. Fotos, história, sets e contratação.",
   "saltar": "Ir para o conteúdo",
   "media": "Mídia",
   "bio": "Bio",
