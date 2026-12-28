@@ -46,7 +46,14 @@ const TX={
   "enviar": "Subscribe",
   "ok": "This is a demo. Nothing was sent.",
   "e1": "Tell me your name.",
-  "e2": "That email does not look right."
+  "e2": "That email does not look right.",
+  "e1b": "That name is too short.",
+  "e2f": "Your email is missing.",
+  "e3b": "Tell me a bit more, at least 10 characters.",
+  "fcal": "Choose the event date",
+  "fant": "Previous month",
+  "fsig": "Next month",
+  "fbor": "Clear date"
  },
  "es": {
   "titulo": "SickBoy | DJ, Mar del Plata, Argentina",
@@ -95,7 +102,14 @@ const TX={
   "enviar": "Sumarme",
   "ok": "Esto es una demo. No se envió nada.",
   "e1": "Decime tu nombre.",
-  "e2": "Ese email no parece correcto."
+  "e2": "Ese email no parece correcto.",
+  "e1b": "Ese nombre es muy corto.",
+  "e2f": "Falta tu email.",
+  "e3b": "Contame un poco más, al menos 10 caracteres.",
+  "fcal": "Elegí la fecha del evento",
+  "fant": "Mes anterior",
+  "fsig": "Mes siguiente",
+  "fbor": "Borrar fecha"
  },
  "pt": {
   "titulo": "SickBoy | DJ, Mar del Plata, Argentina",
@@ -144,6 +158,13 @@ const TX={
   "enviar": "Entrar",
   "ok": "Isto é uma demo. Nada foi enviado.",
   "e1": "Me diga seu nome.",
-  "e2": "Esse email não parece certo."
+  "e2": "Esse email não parece certo.",
+  "e1b": "Esse nome é muito curto.",
+  "e2f": "Falta o seu email.",
+  "e3b": "Conte um pouco mais, pelo menos 10 caracteres.",
+  "fcal": "Escolha a data do evento",
+  "fant": "Mês anterior",
+  "fsig": "Próximo mês",
+  "fbor": "Limpar data"
  }
 };

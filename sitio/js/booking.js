@@ -12,13 +12,13 @@
     gsap.fromTo(hoja.children, { y: 70, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .9, delay: .35, stagger: .07, ease: 'expo.out', overwrite: true, clearProps: 'all' });
   }
   function ocultar() {
-    if (!D.open || cerrando) return; const fin = () => { D.close(); D.style.clipPath = ''; cerrando = false; lenis?.start(); html.classList.remove('quieto'); (origen?.offsetParent ? origen : $('.menu').offsetParent ? $('.menu') : null)?.focus({ preventScroll: true }); };
+    if (!D.open || cerrando) return; calendario.cerrar(); const fin = () => { D.close(); D.style.clipPath = ''; cerrando = false; lenis?.start(); html.classList.remove('quieto'); (origen?.offsetParent ? origen : $('.menu').offsetParent ? $('.menu') : null)?.focus({ preventScroll: true }); };
     if (!MOV) return fin(); cerrando = true; gsap.fromTo(D, { clipPath: 'inset(0% 0 0% 0)' }, { clipPath: 'inset(0% 0 100% 0)', duration: .55, ease: 'expo.inOut', overwrite: true, onComplete: fin });
   }
   const abrir = (b) => { origen = b; if (location.hash !== HASH) { history.pushState(null, '', HASH); propio = true; } mostrar(); };
   const cerrar = () => { if (propio) { propio = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); ocultar(); };
   $$('[data-booking]').forEach((b) => b.addEventListener('click', () => abrir(b)));
-  $('.cerrar', D).addEventListener('click', cerrar); D.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+  $('.cerrar', D).addEventListener('click', cerrar); D.addEventListener('cancel', (e) => { e.preventDefault(); calendario.abierto() ? calendario.cerrar(true) : cerrar(); });
   addEventListener('popstate', () => { if (location.hash === HASH) mostrar(); else { propio = false; ocultar(); } });
   area.addEventListener('input', alto); $('form', D).addEventListener('reset', () => setTimeout(alto));
   let q; addEventListener('resize', () => { if (!D.open) return; clearTimeout(q); q = setTimeout(() => { telonBooking.medir(); MOV ? telonBooking.pegar() : telonBooking.quieto(); }, 170); });
