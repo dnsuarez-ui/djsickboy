@@ -1,7 +1,7 @@
 # python3 diseno/generador/generar.py: arma sitio/index.html, datos.js y textos.js
 import re,os,sys,json,subprocess
 sys.dont_write_bytecode=True
-R='/Users/diegosuarez/PERSONAL/byMENDA/sickboy-website/';os.chdir(R)
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'))
 sys.path.insert(0,'diseno/generador')
 from fotos import FOTOS,HERO,POL,MEDIA,leyenda
 fs={k:[k,[]] for k in FOTOS};D={}
@@ -9,7 +9,7 @@ for f in os.listdir('sitio/img/f'):
     m=re.match(r'(.*-\d+)-(\d+)\.webp$',f)
     if m and m[1] in fs: fs[m[1]][1].append(int(m[2]))
 URL='https://www.menda.agency/projects/djsickboy/'
-MAIL=['dnsuarez','gmail.com'] # el que se ve y se copia. El formulario llega a la casilla de Menda (CONTACT_TO en Vercel)
+MAIL=['dnsuarez','gmail.com'] # el que se ve y se copia. El formulario llega a la casilla de Menda
 LD=json.dumps({'@context':'https://schema.org','@type':'Person','name':'SickBoy','alternateName':'Digital SickBoy','jobTitle':'DJ','url':URL,'image':URL+'img/compartir.jpg','homeLocation':{'@type':'Place','name':'Mar del Plata, Argentina'},'sameAs':['https://www.facebook.com/DigitalSickBoy/','https://www.instagram.com/DigitalSickBoy/','https://www.mixcloud.com/digitalsickboy/']},ensure_ascii=False)
 LET=re.findall(r' d="([^"]*)"',open('entrada/cliente/SICKBOY-header.svg').read())[::-1]
 for n,(b,w) in fs.items():
@@ -17,7 +17,7 @@ for n,(b,w) in fs.items():
     src=f'entrada/cliente/seleccion/{n.split("-")[0]}/{n}.jpg'
     i=subprocess.run(['sips','-g','pixelWidth','-g','pixelHeight',src],capture_output=True,text=True).stdout
     D[n]=[n]+[int(x) for x in re.findall(r'pixel\w+: (\d+)',i)]
-    if not os.path.exists(o): subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','72','--resampleWidth',str(min(960,D[n][1])),src,'--out',o],capture_output=True)
+    if n not in HERO[1:] and not os.path.exists(o): subprocess.run(['sips','-s','format','jpeg','-s','formatOptions','72','--resampleWidth',str(min(960,D[n][1])),src,'--out',o],capture_output=True)
 def pic(n,sizes,x='loading="lazy"'):
     b,w=fs[n];ss=lambda e:','.join(f'img/f/{b}-{a}.{e} {a}w' for a in w)
     return f'<picture><source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}"><source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}"><img src="img/f/{b}.jpg" width="{D[n][1]}" height="{D[n][2]}" alt="{leyenda(n)}" decoding="async" {x}></picture>'
@@ -75,7 +75,7 @@ H=f'''<!doctype html>
 <section class="hero"><h1 class="logo"><span class="vh">SickBoy</span>{logo('class="grande"')}</h1><div class="marco">{pic(HERO[0],'(max-width:699px) 120vh, 100vw','fetchpriority="high"')}</div></section>
 
 <section class="media" id="media"><div class="fija">{t('media','h2',' class="t-seccion"')}<div class="cols">
-{chr(10).join(f'<button type="button" class="foto" data-abre="{n}">{pic(n,"(max-width:699px) 50vw, 34vw")}<span class="etiqueta">{leyenda(n)}</span></button>' for n in MEDIA)}
+{chr(10).join(f'<button type="button" class="foto" data-abre="{n}">{pic(n,"(max-width:699px) 37vw, 34vw")}<span class="etiqueta">{leyenda(n)}</span></button>' for n in MEDIA)}
 </div></div></section>
 
 <section class="bio" id="bio">{t('bio','h2',' class="vh"')}<div class="fija">

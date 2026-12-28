@@ -12,7 +12,8 @@
   }
   armar(); let w = innerWidth, h = innerHeight, q;
   addEventListener('resize', () => { if (innerWidth === w && (TACTIL || innerHeight === h)) return; w = innerWidth; h = innerHeight; clearTimeout(q); q = setTimeout(() => { armar(); ScrollTrigger.refresh(); }, 150); });
-  if (MOV) new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); fotos.forEach((f) => { const i = $('img', f); i.loading = 'eager'; i.decoding = 'sync'; i.decode?.().catch(() => {}); }); } }, { rootMargin: '200% 0px' }).observe(sec);
+  /* las columnas se mueven y no avisan que foto viene: apenas alguien scrollea se piden todas. Antes, solo las que estan a la vista */
+  if (MOV) { const pedir = () => { if (scrollY < 8) return; removeEventListener('scroll', pedir); fotos.forEach((f) => { const i = $('img', f); i.loading = 'eager'; i.decoding = 'sync'; i.decode?.().catch(() => {}); }); }; addEventListener('scroll', pedir, { passive: true }); pedir(); }
 
   /* Hover de todas las fotos que se tocan (galeria y portada del video): la foto deja estela desde el lado por el que entra el mouse, como el hero.
      Solo suma luz, nunca oscurece. Y solo si el mouse se movio: scrollear con el puntero quieto no lo dispara. */

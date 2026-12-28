@@ -2,6 +2,8 @@
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const html = document.documentElement;
 const MOV = html.classList.contains('mov');
+/* si cambian la opcion de movimiento con la pagina abierta, se recarga; salvo que haya algo escrito en un formulario */
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => { if (![...document.querySelectorAll('input:not([type=hidden]),textarea')].some((i) => i.value)) location.reload(); });
 const TACTIL = matchMedia('(pointer: coarse)').matches;
 const ease = gsap.parseEase, clamp = gsap.utils.clamp;
 const frac = (v, a, b) => clamp(0, 1, (v - a) / (b - a));
