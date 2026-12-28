@@ -73,7 +73,7 @@ section:focus{outline:none}
 .mov .s3 .p0{right:20%;top:12%;z-index:3;--w:min(25.5vw,48vh)}.mov .s3 .p1{right:3%;top:33%;--w:min(26vw,44vh)}
 .s1 .p1 img{object-position:50% 0}
 .mov .p0 figcaption{padding-right:14%}
-@media(max-width:699px){.pola figcaption{font-size:.72rem;min-height:0;padding:.6rem .1rem .7rem}}
+@media(max-width:699px){.pola figcaption{font-size:.75rem;min-height:0;padding:.6rem .1rem .7rem}}
 @media(max-width:1023px) and (orientation:portrait){.mov .txt{width:auto;right:var(--m)}.txt h3{font-size:clamp(1.7rem,7.6vw,4.6rem);margin-bottom:.8rem}.txt p{font-size:clamp(.875rem,.72rem + .75vw,1.3rem);line-height:1.36}
 /* --z: alto libre entre la barra y el texto, lo mide bio.js */
 .mov .slide .pola{right:auto;--y:0;top:calc(var(--barra) + var(--z)*var(--y))}

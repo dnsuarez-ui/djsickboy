@@ -22,5 +22,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|img/|js/|css/|fuentes/).*)",
+      "destination": "/api/volver"
+    }
   ]
 }

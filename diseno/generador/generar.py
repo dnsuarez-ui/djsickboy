@@ -10,6 +10,7 @@ for f in os.listdir('sitio/img/f'):
     if m and m[1] in fs: fs[m[1]][1].append(int(m[2]))
 URL='https://www.menda.agency/projects/djsickboy/'
 MAIL=['dnsuarez','gmail.com'] # el que se ve y se copia. El formulario llega a la casilla de Menda (CONTACT_TO en Vercel)
+LD=json.dumps({'@context':'https://schema.org','@type':'Person','name':'SickBoy','alternateName':'Digital SickBoy','jobTitle':'DJ','url':URL,'image':URL+'img/compartir.jpg','homeLocation':{'@type':'Place','name':'Mar del Plata, Argentina'},'sameAs':['https://www.facebook.com/DigitalSickBoy/','https://www.instagram.com/DigitalSickBoy/','https://www.mixcloud.com/digitalsickboy/']},ensure_ascii=False)
 LET=re.findall(r' d="([^"]*)"',open('entrada/cliente/SICKBOY-header.svg').read())[::-1]
 for n,(b,w) in fs.items():
     w.sort();o=f'sitio/img/f/{b}.jpg'
@@ -57,6 +58,7 @@ H=f'''<!doctype html>
 <title>{E['titulo']}</title><meta name="description" content="{E['desc']}">
 <meta name="theme-color" content="#000000"><meta property="og:title" content="SickBoy"><meta property="og:description" content="{E['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}"><meta property="og:image" content="{URL}img/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{URL}">
+<script type="application/ld+json">{LD}</script>
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/black.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/estilo.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mov')</script>
@@ -94,7 +96,7 @@ H=f'''<!doctype html>
 <div class="hoja"><h2 class="t-seccion" id="bk-t" tabindex="-1" data-t="book">{E['book']}</h2>{t('bp','p',' class="bajada"')}
 <form novalidate data-kind="booking"><p class="trampa" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Company"></p><div class="campo"><label for="bk-n" data-t="nombre">{E['nombre']}</label><input id="bk-n" name="name" autocomplete="name" maxlength="100" required aria-describedby="bk-n-e"><p class="error" id="bk-n-e"></p></div><div class="campo"><label for="bk-e" data-t="email">{E['email']}</label><input id="bk-e" name="email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="email" maxlength="254" required aria-describedby="bk-e-e"><p class="error" id="bk-e-e"></p></div><div class="campo"><label for="bk-d" data-t="bf">{E['bf']}</label><input type="hidden" name="date"><input id="bk-d" class="fecha" readonly role="combobox" aria-haspopup="dialog" aria-expanded="false" autocomplete="off" aria-describedby="bk-d-e"><svg class="ico-cal" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg><p class="error" id="bk-d-e"></p></div><div class="campo"><label for="bk-l" data-t="bl">{E['bl']}</label><input id="bk-l" name="place" autocomplete="off" maxlength="120" aria-describedby="bk-l-e"><p class="error" id="bk-l-e"></p></div><div class="campo largo"><label for="bk-m" data-t="bm">{E['bm']}</label><textarea id="bk-m" name="message" rows="1" maxlength="3000" required aria-describedby="bk-m-e"></textarea><p class="error" id="bk-m-e"></p></div><button type="submit"><span data-t="be">{E['be']}</span></button><p class="ok" role="status"></p></form>
 <div class="cierre"><p class="directo">{t('bo')} <a data-mail></a> <button type="button" class="copiar" data-t="copiar">{E['copiar']}</button></p>{redes}</div></div></dialog>
-<dialog class="visor" aria-label="Photo"><img alt=""><p></p><button type="button" class="cerrar"></button><div class="pasos"><button type="button" class="ant"></button><button type="button" class="sig"></button></div></dialog>
+<dialog class="visor" aria-label="Photo"><img alt=""><p></p><button type="button" class="cerrar">{E["cerrar"]}</button><div class="pasos"><button type="button" class="ant">{E["ant"]}</button><button type="button" class="sig">{E["sig"]}</button></div></dialog>
 <script src="js/vendor/gsap.min.js" defer></script><script src="js/vendor/ScrollTrigger.min.js" defer></script><script src="js/vendor/lenis.min.js" defer></script>
 {''.join(f'<script src="js/{j}.js" defer></script>' for j in ['datos','textos','base','hero','media','bio','senal','resto','fecha','booking'])}
 </body></html>
