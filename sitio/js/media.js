@@ -14,18 +14,20 @@
   addEventListener('resize', () => { if (innerWidth === w && (TACTIL || innerHeight === h)) return; w = innerWidth; h = innerHeight; clearTimeout(q); q = setTimeout(() => { armar(); ScrollTrigger.refresh(); }, 150); });
   if (MOV) new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); fotos.forEach((f) => { const i = $('img', f); i.loading = 'eager'; i.decoding = 'sync'; i.decode?.().catch(() => {}); }); } }, { rootMargin: '200% 0px' }).observe(sec);
 
-  /* Hover: la foto deja estela desde el lado por el que entra el mouse, como el hero.
+  /* Hover de todas las fotos que se tocan (galeria y portada del video): la foto deja estela desde el lado por el que entra el mouse, como el hero.
      Solo suma luz, nunca oscurece. Y solo si el mouse se movio: scrollear con el puntero quieto no lo dispara. */
   let activa = null;
   function salir() { if (!activa) return; const f = activa; activa = null; f.classList.remove('viva'); gsap.to($('img', f), { scale: 1, x: 0, duration: .8, ease: 'expo.out', overwrite: true }); $$('.eco', f).forEach((e) => gsap.to(e, { opacity: 0, duration: .25, overwrite: true, onComplete: () => e.remove() })); }
   function entrar(f, dx, dy) {
-    salir(); activa = f; f.classList.add('viva'); const i = $('img', f), n = Math.hypot(dx, dy) || 1, r = f.offsetWidth; dx /= n; dy /= n;
+    salir(); activa = f; f.classList.add('viva'); const i = $('img', f), n = Math.hypot(dx, dy) || 1, r = Math.min(f.offsetWidth, 640); dx /= n; dy /= n;
     gsap.to(i, { scale: 1.06, duration: 1.1, ease: 'expo.out', overwrite: true });
-    for (let k = 1; k <= 4; k++) { const e = new Image(); e.src = i.currentSrc || i.src; e.alt = ''; e.className = 'eco'; f.insertBefore(e, $('.etiqueta', f)); gsap.fromTo(e, { scale: 1.06, x: -dx * r * .075 * k, y: -dy * r * .075 * k, opacity: .95 - k * .14 }, { x: 0, y: 0, opacity: 0, duration: .75 + k * .12, ease: 'expo.out', onComplete: () => e.remove() }); }
+    for (let k = 1; k <= 4; k++) { const e = new Image(); e.src = i.currentSrc || i.src; e.alt = ''; e.className = 'eco'; f.insertBefore(e, $('.etiqueta,.tocar', f)); gsap.fromTo(e, { scale: 1.06, x: -dx * r * .075 * k, y: -dy * r * .075 * k, opacity: .95 - k * .14 }, { x: 0, y: 0, opacity: 0, duration: .75 + k * .12, ease: 'expo.out', onComplete: () => e.remove() }); }
   }
   if (MOV && matchMedia('(hover: hover)').matches) {
-    caja.addEventListener('pointermove', (v) => { if (v.pointerType !== 'mouse' || (!v.movementX && !v.movementY)) return; const f = v.target.closest('.foto'); if (f && f !== activa) entrar(f, v.movementX, v.movementY); }, { passive: true });
-    caja.addEventListener('pointerleave', salir);
+    for (const zona of [caja, $('.video')]) {
+      zona.addEventListener('pointermove', (v) => { if (v.pointerType !== 'mouse' || (!v.movementX && !v.movementY)) return; const f = v.target.closest('.foto,[data-yt]'); if (f && f !== activa) entrar(f, v.movementX, v.movementY); }, { passive: true });
+      zona.addEventListener('pointerleave', salir); zona.addEventListener('click', salir);
+    }
     ScrollTrigger.addEventListener('scrollStart', salir);
   }
 
